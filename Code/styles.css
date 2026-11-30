@@ -176,3 +176,104 @@ body {
 .contact p:last-child {
   margin-bottom: 0;
 }
+
+/* Paneel op de testpagina */
+.paneel {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 32px;
+  background-color: #333333;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+}
+
+.paneel-kop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.paneel h1 {
+  margin: 0 0 4px;
+}
+
+.paneel h2 {
+  margin: 32px 0 12px;
+  font-size: 18px;
+}
+
+.paneel p {
+  margin: 0;
+}
+
+/* Tabel */
+.tabel-wrapper {
+  overflow-x: auto;
+}
+
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabel th,
+.tabel td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #45414f;
+}
+
+.tabel th {
+  color: lightslategray;
+}
+
+.tabel a {
+  color: white;
+}
+
+.acties {
+  white-space: nowrap;
+}
+
+.acties form {
+  display: inline;
+  margin-left: 10px;
+}
+
+/* Formulieren in het paneel */
+.rij-formulier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rij-formulier input,
+.rij-formulier select {
+  padding: 8px;
+  border: 1px solid #555555;
+  border-radius: 4px;
+  background-color: #292730;
+  color: white;
+}
+
+.rij-formulier button,
+.verwijder-knop {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  background-color: lightslategray;
+  color: white;
+  cursor: pointer;
+}
+
+.verwijder-knop {
+  background-color: #a94442;
+}
+
+.rij-formulier a {
+  color: white;
+}
