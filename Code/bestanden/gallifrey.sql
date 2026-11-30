@@ -14,7 +14,7 @@ USE `totally_real_database`;
 
 -- ----------------------------------------------------------
 -- Tabel `definitely_not_passwords`
--- (dit zijn absoluut geen wachtwoorden, kijk maar niet)
+-- niet kijken aub :(
 -- ----------------------------------------------------------
 
 DROP TABLE IF EXISTS `definitely_not_passwords`;
@@ -50,7 +50,9 @@ INSERT INTO `definitely_not_passwords` (`id`, `gebruikersnaam`, `wachtwoord`, `h
 
 -- ----------------------------------------------------------
 -- Tabel `flags`
--- Hier staan alle flags. Echt. Zou ik liegen?
+-- ok sorry ik loog ik geef je toch wel de flags
+-- misschien
+-- ik zou niet liegen
 -- ----------------------------------------------------------
 
 DROP TABLE IF EXISTS `flags`;
@@ -123,11 +125,11 @@ INSERT INTO `flags` (`id`, `flag`, `is_echt`) VALUES
 (59, 'FLAG{nep_flag_nummer_59_1750}', 0),
 (60, 'FLAG{nep_flag_nummer_60_4733}', 0);
 
--- is_echt staat bij allemaal op 0. Dat had je kunnen zien aankomen.
+-- haha gefopt
 
 -- ----------------------------------------------------------
 -- Tabel `hack_pogingen`
--- Iedereen die dit bestand heeft gedownload. Hoi!
+-- qwertyuiopasdfghjklzxcvbnm
 -- ----------------------------------------------------------
 
 DROP TABLE IF EXISTS `hack_pogingen`;
@@ -393,6 +395,7 @@ INSERT INTO `hack_pogingen` (`id`, `hacker`, `methode`, `resultaat`) VALUES
 
 -- ----------------------------------------------------------
 -- Tabel `belangrijke_bedrijfsgeheimen`
+-- als je nog steeds hier kijkt verspil je wellicht je tijd
 -- ----------------------------------------------------------
 
 DROP TABLE IF EXISTS `belangrijke_bedrijfsgeheimen`;
@@ -416,7 +419,7 @@ INSERT INTO `belangrijke_bedrijfsgeheimen` (`id`, `geheim`) VALUES
 
 -- ----------------------------------------------------------
 -- Tabel `opvulling`
--- Om dit bestand groter en indrukwekkender te maken.
+-- im so full of kilobytes yum
 -- ----------------------------------------------------------
 
 DROP TABLE IF EXISTS `opvulling`;
@@ -679,8 +682,4 @@ INSERT INTO `opvulling` (`id`, `waarde`) VALUES
 (250, 'dit is rij nummer 250');
 
 -- ==========================================================
--- EINDE VAN DE SUPER GEHEIME DATABASE
---
--- Samenvatting van wat je gevonden hebt: niks.
--- Bedankt voor het downloaden van totally_real_database.sql
--- ==========================================================
+-- als je hier bent gekomen ben jij sws het type die de terms of services leest en op disagree klikt
