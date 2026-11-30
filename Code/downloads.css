@@ -1,0 +1,92 @@
+.downloads {
+  color: #f2f0f7;
+  font-family: sans-serif;
+  line-height: 1.6;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.downloads h1 {
+  font-size: 40px;
+  /* Zonder eenheid, zelfde reden als hierboven */
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.downloads h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.downloads p {
+  margin: 0 0 12px;
+}
+
+/* Intro */
+.intro {
+  max-width: 600px;
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #45414f;
+}
+
+.intro p {
+  color: #b8b4c4;
+  font-size: 18px;
+  margin: 0;
+}
+
+/* Download blokken */
+.lijst {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.download {
+  background-color: #333333;
+  border: 1px solid #45414f;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.download:hover {
+  border-color: lightslategray;
+  transform: translateY(-4px);
+}
+
+.inhoud {
+  padding: 20px;
+}
+
+.inhoud p:last-child {
+  color: #b8b4c4;
+  margin-bottom: 0;
+}
+
+/* Mobiel */
+@media (max-width: 700px) {
+  .downloads h1 {
+    font-size: 32px;
+  }
+}
+
+/* Download knop */
+.download-knop {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 20px;
+  background-color: lightslategray;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.download-knop:hover {
+  background-color: #8a9bab;
+}

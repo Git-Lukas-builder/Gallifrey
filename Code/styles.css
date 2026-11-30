@@ -1,6 +1,6 @@
 body {
   background-color: #292730;
-  color: black;
+  color: white;
   margin: 0;
 }
 
@@ -145,4 +145,34 @@ body {
   margin-bottom: 16px;
   border-radius: 12px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Contact */
+.contact {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 32px;
+  background-color: #333333;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+}
+
+.contact h1 {
+  margin: 0 0 24px;
+  text-align: center;
+}
+
+.contact h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: lightslategray;
+}
+
+.contact p {
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.contact p:last-child {
+  margin-bottom: 0;
 }
