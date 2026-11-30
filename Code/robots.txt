@@ -1,0 +1,2 @@
+User-agent: admin.html
+Disallow: /reallogin.php, /adminpanel.html

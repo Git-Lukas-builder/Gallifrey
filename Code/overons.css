@@ -147,6 +147,13 @@ footer { text-align: center; padding: 30px; color: var(--muted); font-size: .85r
   text-transform: none;
 }
 
+/* De body-regels hierboven (lettertype, regelhoogte) veranderen ook de navbar.
+   Hier zetten we die terug, zodat de navbar er hetzelfde uitziet als op de andere pagina's. */
+.navigatie {
+  font-family: initial;
+  line-height: normal;
+}
+
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; padding-top: 50px; }
   .portrait { max-width: 280px; margin: 0 auto; font-size: 4.5rem; }
