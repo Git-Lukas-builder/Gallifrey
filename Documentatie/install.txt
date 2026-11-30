@@ -1,3 +1,4 @@
 Hoe krijg je de site up and running:
 Installeer XAMPP, launch Apache en MySQL, gooi het project folder van github in C:/xampp/htdocs
+Ga naar localhost, en open het project folder
 Probeer in te loggen in reallogin.php met admin/gallifrey123
