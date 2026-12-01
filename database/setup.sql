@@ -19,7 +19,8 @@ CREATE TABLE `gebruikers` (
 -- Gebruikers:
 --   admin     / gallifrey123  (admin)
 --   gallifrey / testtest123   (medewerker)
--- De wachtwoorden staan hier als hash (versleuteld), niet als gewone tekst
+-- LET OP (CTF): de wachtwoorden staan hier met opzet als gewone tekst,
+-- zodat de kwetsbare login-query ze direct kan vergelijken.
 INSERT INTO `gebruikers` (`gebruikersnaam`, `wachtwoord`, `rol`) VALUES
-('admin', '$2y$10$HyOhM2k5W47M.YJPpbcrWOiWSvEOQTamvKH8E9F2jUGSYlST0HxDC', 'admin'),
-('gallifrey', '$2y$10$UvimV9yyYu7Z49L8EgFwoeQYuydAfSrQ/L402kd5AODWzE1zfDgui', 'medewerker');
+('admin', 'gallifrey123', 'admin'),
+('gallifrey', 'testtest123', 'medewerker');

@@ -1,2 +1,4 @@
-User-agent: admin.html
-Disallow: /reallogin.php, /adminpanel.html
+User-agent: *
+Disallow: /reallogin.php
+Disallow: /adminpanel.html
+Sitemap: https://www.example.com/sitemap.xml

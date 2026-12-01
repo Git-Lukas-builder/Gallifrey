@@ -13,13 +13,20 @@ $foutmelding = "";
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     require "db.php";
 
-    // Zoek de gebruiker op (prepare + ? voorkomt SQL injection)
-    $stmt = $pdo->prepare("SELECT * FROM gebruikers WHERE gebruikersnaam = ?");
-    $stmt->execute([$_POST["gebruikersnaam"] ?? ""]);
-    $gebruiker = $stmt->fetch();
+    $gebruikersnaam = $_POST["gebruikersnaam"] ?? "";
+    $wachtwoord = $_POST["wachtwoord"] ?? "";
 
-    // Klopt het wachtwoord met de hash in de database?
-    if ($gebruiker && password_verify($_POST["wachtwoord"] ?? "", $gebruiker["wachtwoord"])) {
+    // LET OP (CTF): de invoer wordt rechtstreeks in de query geplakt.
+    // Dit is met opzet kwetsbaar voor SQL injection, bijv:
+    //   gebruikersnaam:  admin' --
+    //   wachtwoord:      (laat leeg of vul iets in)
+    // De "-- " commentaart de rest van de query weg, dus de
+    // wachtwoordcontrole wordt overgeslagen.
+    $sql = "SELECT * FROM gebruikers WHERE gebruikersnaam = '$gebruikersnaam ' AND wachtwoord = '$wachtwoord '";
+    $gebruiker = $pdo->query($sql)->fetch();
+
+    // Ingelogd zodra er een rij terugkomt (geen aparte wachtwoordcheck meer)
+    if ($gebruiker) {
         session_regenerate_id(true);
         $_SESSION["gebruiker"] = $gebruiker["gebruikersnaam"];
         $_SESSION["rol"] = $gebruiker["rol"];
@@ -58,7 +65,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <input type="text" id="gebruikersnaam" name="gebruikersnaam" required>
 
         <label for="wachtwoord">Wachtwoord</label>
-        <input type="password" id="wachtwoord" name="wachtwoord" required>
+        <input type="password" id="wachtwoord" name="wachtwoord">
 
         <button type="submit">Inloggen</button>
     </form>
