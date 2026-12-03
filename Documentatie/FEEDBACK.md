@@ -1,3 +1,7 @@
-1. Alles overzetten naar GitHub ipv. dat je beide Trello en GitHub hebt
-2. GitHub bot fixen
-3.
+Meer Space Thema erin verwerken
+
+TO-DO:
+
+laatste 2 vulnerabilities erin verwerken
+ergens een subtiele hint geven aan hoe je de echte login pagina kan vinden, bijv. in de source code een subtiele hint doen waar je robots.txt vindt
+alles uiteindelijk in een VM doen, xampp erop pre installen en als een THM room uploaden.
