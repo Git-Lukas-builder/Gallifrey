@@ -1,101 +1,231 @@
-body {
-  background-color: #292730;
-  color: white;
-  margin: 0;
+/* ==========================================================
+   Gallifrey - ruimte thema
+   Lettertypes: Orbitron (koppen) en Exo 2 (tekst).
+   Zonder internet valt het terug op sans-serif.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;600&display=swap");
+
+:root {
+  --ruimte: #05060f;
+  --paneel: rgba(18, 20, 45, 0.72);
+  --rand: rgba(120, 140, 255, 0.25);
+  --tekst: #e6e9ff;
+  --gedempt: #9aa3c7;
+  --cyaan: #4cc9f0;
+  --paars: #7b2ff7;
+  --roze: #f72585;
+  --gloed: 0 0 18px rgba(76, 201, 240, 0.45);
 }
 
+html {
+  background-color: var(--ruimte);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--tekst);
+  font-family: "Exo 2", Arial, sans-serif;
+  /* Nevel achter de sterren */
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(123, 47, 247, 0.28), transparent 50%),
+    radial-gradient(ellipse at 85% 75%, rgba(247, 37, 133, 0.18), transparent 55%),
+    radial-gradient(ellipse at 50% 110%, rgba(76, 201, 240, 0.15), transparent 60%),
+    var(--ruimte);
+  background-attachment: fixed;
+}
+
+/* Sterrenveld (twee lagen die op een ander tempo twinkelen) */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, white, transparent),
+    radial-gradient(1px 1px at 120px 80px, white, transparent),
+    radial-gradient(1.5px 1.5px at 200px 150px, #cfe8ff, transparent),
+    radial-gradient(1px 1px at 60px 190px, white, transparent),
+    radial-gradient(1px 1px at 260px 40px, #ffe9c4, transparent),
+    radial-gradient(1.5px 1.5px at 160px 230px, white, transparent),
+    radial-gradient(1px 1px at 280px 260px, #cfe8ff, transparent);
+  background-size: 300px 300px;
+  animation: twinkel 4s ease-in-out infinite alternate;
+}
+
+body::after {
+  background-image:
+    radial-gradient(2px 2px at 90px 120px, white, transparent),
+    radial-gradient(1px 1px at 330px 60px, white, transparent),
+    radial-gradient(2px 2px at 420px 380px, #b8c8ff, transparent),
+    radial-gradient(1px 1px at 240px 300px, white, transparent),
+    radial-gradient(1.5px 1.5px at 470px 200px, #ffd6e8, transparent),
+    /* Planeet rechtsonder */
+    radial-gradient(circle at 92% 108%, #3a1d78 0, #1b1140 14vw, rgba(123, 47, 247, 0.35) 14.6vw, transparent 17vw);
+  background-size: 500px 500px, 500px 500px, 500px 500px, 500px 500px, 500px 500px, 100% 100%;
+  background-repeat: repeat, repeat, repeat, repeat, repeat, no-repeat;
+  animation: twinkel 7s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes twinkel {
+  from { opacity: 0.45; }
+  to   { opacity: 1; }
+}
+
+@keyframes zweven {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .hero-logo {
+    animation: none;
+  }
+}
+
+h1,
+h2 {
+  font-family: "Orbitron", Arial, sans-serif;
+  letter-spacing: 1px;
+}
+
+/* ---------- Navigatie ---------- */
 .navigatie {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   list-style-type: none;
   margin: 0;
-  padding: 0;
+  padding: 0 12px;
   display: flex;
-  background-color: #333333;
-}
-
-.navigatie li {
-  background-color: black;
+  background-color: rgba(5, 6, 15, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rand);
+  box-shadow: 0 2px 20px rgba(123, 47, 247, 0.25);
 }
 
 .navigatie li a {
   display: block;
-  padding: 16px;
+  padding: 18px 16px;
   text-align: center;
-  color: white;
+  color: var(--gedempt);
   text-decoration: none;
+  font-family: "Orbitron", Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s, text-shadow 0.3s;
 }
 
-.navigatie li {
-  background-color: #333333;
+.navigatie li a:hover {
+  color: var(--cyaan);
+  text-shadow: var(--gloed);
 }
 
-.navigatie li :hover {
-  background-color: lightslategray;
-  transition: background-color 2s;
-}
-
-.navigatie li.rechts {   
+.navigatie li.rechts {
   margin-left: auto;
 }
 
 .navigatie li a.active {
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  color: var(--tekst);
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 var(--cyaan);
 }
-/* Login formulier */
+
+/* ---------- Gedeelde paneel stijl ---------- */
+.login,
+.contact,
+.paneel {
+  background-color: var(--paneel);
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 40px rgba(123, 47, 247, 0.2), inset 0 0 30px rgba(76, 201, 240, 0.05);
+  font-family: "Exo 2", Arial, sans-serif;
+}
+
+/* Knoppen */
+.login button,
+.hero-knop,
+.rij-formulier button {
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--paars), var(--cyaan));
+  color: white;
+  font-family: "Orbitron", Arial, sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+
+.login button:hover,
+.hero-knop:hover,
+.rij-formulier button:hover {
+  box-shadow: 0 0 20px rgba(76, 201, 240, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Invoervelden */
+.login input,
+.rij-formulier input,
+.rij-formulier select {
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  background-color: rgba(5, 6, 15, 0.7);
+  color: var(--tekst);
+  font-family: "Exo 2", Arial, sans-serif;
+}
+
+.login input:focus,
+.rij-formulier input:focus,
+.rij-formulier select:focus {
+  outline: none;
+  border-color: var(--cyaan);
+  box-shadow: var(--gloed);
+}
+
+/* ---------- Login formulier ---------- */
 .login {
   max-width: 320px;
   margin: 60px auto;
   padding: 32px;
   display: flex;
   flex-direction: column;
-  background-color: #333333;
-  color: white;
-  border-radius: 8px;
-  font-family: Arial, sans-serif;
+  color: var(--tekst);
 }
 
 .login h1 {
   margin: 0 0 24px;
   text-align: center;
+  text-shadow: var(--gloed);
 }
 
 .login label {
   margin-bottom: 6px;
+  color: var(--gedempt);
 }
 
 .login input {
   margin-bottom: 18px;
   padding: 10px;
-  border: 1px solid #555555;
-  border-radius: 4px;
-  background-color: #292730;
-  color: white;
   font-size: 15px;
-}
-
-.login input:focus {
-  outline: none;
-  border-color: lightslategray;
 }
 
 .login button {
   padding: 12px;
-  border: none;
-  border-radius: 4px;
-  background-color: lightslategray;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-
-.login button:hover {
-  background-color: #5f6b7a;
+  font-size: 14px;
 }
 
 .foutmelding {
   margin: 0 0 12px;
-  color: #ff6b6b;
+  color: #ff6b9a;
   text-align: center;
 }
 
@@ -103,39 +233,38 @@ body {
   display: none;
 }
 
-/* Hero op de homepagina */
+/* ---------- Hero op de homepagina ---------- */
 .hero {
   padding: 4vh 20px;
   text-align: center;
-  color: white;
-  font-family: Arial, sans-serif;
+  color: var(--tekst);
 }
 
 .hero h1 {
   margin: 0;
-  font-size: 48px;
-  letter-spacing: 6px;
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 10px;
   text-transform: uppercase;
+  background: linear-gradient(90deg, var(--cyaan), #ffffff, var(--roze));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 12px rgba(76, 201, 240, 0.45));
 }
 
 .hero .tagline {
-  margin: 8px 0 20px;
-  font-size: 18px;
-  color: lightslategray;
+  margin: 8px 0 24px;
+  font-size: 16px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gedempt);
 }
 
 .hero-knop {
   display: inline-block;
-  padding: 12px 28px;
-  border-radius: 4px;
-  background-color: lightslategray;
-  color: white;
+  padding: 12px 30px;
   text-decoration: none;
-  transition: background-color 0.3s;
-}
-
-.hero-knop:hover {
-  background-color: #5f6b7a;
 }
 
 .hero-logo {
@@ -144,28 +273,29 @@ body {
   max-width: 100%;
   margin-bottom: 16px;
   border-radius: 12px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 40px rgba(76, 201, 240, 0.35), 0 0 90px rgba(123, 47, 247, 0.35);
+  animation: zweven 6s ease-in-out infinite;
 }
 
-/* Contact */
+/* ---------- Contact ---------- */
 .contact {
   max-width: 400px;
   margin: 60px auto;
   padding: 32px;
-  background-color: #333333;
-  border-radius: 8px;
-  font-family: Arial, sans-serif;
 }
 
 .contact h1 {
   margin: 0 0 24px;
   text-align: center;
+  text-shadow: var(--gloed);
 }
 
 .contact h2 {
   margin: 0 0 4px;
-  font-size: 16px;
-  color: lightslategray;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cyaan);
 }
 
 .contact p {
@@ -177,14 +307,11 @@ body {
   margin-bottom: 0;
 }
 
-/* Paneel op de testpagina */
+/* ---------- Paneel op de testpagina ---------- */
 .paneel {
   max-width: 1000px;
   margin: 40px auto;
   padding: 32px;
-  background-color: #333333;
-  border-radius: 8px;
-  font-family: Arial, sans-serif;
 }
 
 .paneel-kop {
@@ -198,15 +325,22 @@ body {
 
 .paneel h1 {
   margin: 0 0 4px;
+  text-shadow: var(--gloed);
 }
 
 .paneel h2 {
   margin: 32px 0 12px;
-  font-size: 18px;
+  font-size: 16px;
+  color: var(--cyaan);
 }
 
 .paneel p {
   margin: 0;
+  color: var(--gedempt);
+}
+
+.paneel p strong {
+  color: var(--tekst);
 }
 
 /* Tabel */
@@ -223,15 +357,23 @@ body {
 .tabel td {
   padding: 10px 12px;
   text-align: left;
-  border-bottom: 1px solid #45414f;
+  border-bottom: 1px solid var(--rand);
 }
 
 .tabel th {
-  color: lightslategray;
+  color: var(--cyaan);
+  font-family: "Orbitron", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.tabel tr:hover td {
+  background-color: rgba(76, 201, 240, 0.05);
 }
 
 .tabel a {
-  color: white;
+  color: var(--cyaan);
 }
 
 .acties {
@@ -254,26 +396,42 @@ body {
 .rij-formulier input,
 .rij-formulier select {
   padding: 8px;
-  border: 1px solid #555555;
-  border-radius: 4px;
-  background-color: #292730;
-  color: white;
 }
 
 .rij-formulier button,
 .verwijder-knop {
-  padding: 8px 14px;
-  border: none;
-  border-radius: 4px;
-  background-color: lightslategray;
-  color: white;
-  cursor: pointer;
+  padding: 8px 16px;
+  font-size: 12px;
 }
 
 .verwijder-knop {
-  background-color: #a94442;
+  border: 1px solid #ff4d6d;
+  border-radius: 999px;
+  background: rgba(255, 77, 109, 0.15);
+  color: #ff8fa3;
+  font-family: "Orbitron", Arial, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.verwijder-knop:hover {
+  background: rgba(255, 77, 109, 0.35);
+  box-shadow: 0 0 16px rgba(255, 77, 109, 0.5);
 }
 
 .rij-formulier a {
-  color: white;
+  color: var(--gedempt);
+}
+
+/* CTF flag melding */
+.paneel p.flag {
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  border: 1px solid #4cc9f0;
+  border-radius: 8px;
+  background-color: rgba(76, 201, 240, 0.1);
+  color: #4cc9f0;
+  font-family: "Orbitron", monospace;
+  letter-spacing: 1px;
+  box-shadow: 0 0 16px rgba(76, 201, 240, 0.35);
 }

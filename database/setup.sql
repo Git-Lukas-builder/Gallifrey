@@ -19,8 +19,21 @@ CREATE TABLE `gebruikers` (
 -- Gebruikers:
 --   admin     / gallifrey123  (admin)
 --   gallifrey / testtest123   (medewerker)
+--   astronaut / starwars      (medewerker, CTF: staat in rockyou.txt -> brute force)
 -- LET OP (CTF): de wachtwoorden staan hier met opzet als gewone tekst,
 -- zodat de kwetsbare login-query ze direct kan vergelijken.
 INSERT INTO `gebruikers` (`gebruikersnaam`, `wachtwoord`, `rol`) VALUES
 ('admin', 'gallifrey123', 'admin'),
-('gallifrey', 'testtest123', 'medewerker');
+('gallifrey', 'testtest123', 'medewerker'),
+('astronaut', 'starwars', 'medewerker');
+
+-- CTF: deze tabel wordt nergens op de site getoond.
+-- Alleen te bereiken met een UNION-based SQL injection op de login.
+DROP TABLE IF EXISTS `geheim`;
+CREATE TABLE `geheim` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `flag` VARCHAR(100) NOT NULL
+);
+
+INSERT INTO `geheim` (`flag`) VALUES
+('THM{un10n_s3l3ct_n44r_d3_st3rr3n}');

@@ -100,7 +100,7 @@ INSERT INTO `flags` (`id`, `flag`, `is_echt`) VALUES
 (34, 'FLAG{nep_flag_nummer_34_1106}', 0),
 (35, 'FLAG{nep_flag_nummer_35_3615}', 0),
 (36, 'FLAG{nep_flag_nummer_36_7924}', 0),
-(37, 'FLAG{nep_flag_nummer_37_6574}', 0),
+(37, 'THM{1s_3cht_1_g3v0nd3n}', 1),
 (38, 'FLAG{nep_flag_nummer_38_5552}', 0),
 (39, 'FLAG{nep_flag_nummer_39_3547}', 0),
 (40, 'FLAG{nep_flag_nummer_40_4527}', 0),

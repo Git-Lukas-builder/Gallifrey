@@ -1,6 +1,6 @@
 .downloads {
   color: #f2f0f7;
-  font-family: sans-serif;
+  font-family: "Exo 2", sans-serif;
   line-height: 1.6;
   max-width: 1000px;
   margin: 0 auto;
@@ -28,7 +28,7 @@
   max-width: 600px;
   margin-bottom: 40px;
   padding-bottom: 32px;
-  border-bottom: 1px solid #45414f;
+  border-bottom: 1px solid rgba(120, 140, 255, 0.25);
 }
 
 .intro p {
@@ -46,15 +46,17 @@
 }
 
 .download {
-  background-color: #333333;
-  border: 1px solid #45414f;
-  border-radius: 8px;
+  background-color: rgba(18, 20, 45, 0.72);
+  border: 1px solid rgba(120, 140, 255, 0.25);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
   overflow: hidden;
   transition: border-color 0.3s, transform 0.3s;
 }
 
 .download:hover {
-  border-color: lightslategray;
+  border-color: #4cc9f0;
+  box-shadow: 0 0 24px rgba(76, 201, 240, 0.35);
   transform: translateY(-4px);
 }
 
@@ -79,14 +81,14 @@
   display: inline-block;
   margin-top: 8px;
   padding: 10px 20px;
-  background-color: lightslategray;
+  background: linear-gradient(90deg, #7b2ff7, #4cc9f0);
   color: white;
-  border-radius: 6px;
+  border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
-  transition: background-color 0.3s;
+  transition: box-shadow 0.3s;
 }
 
 .download-knop:hover {
-  background-color: #8a9bab;
+  box-shadow: 0 0 20px rgba(76, 201, 240, 0.6);
 }

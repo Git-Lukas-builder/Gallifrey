@@ -1,4 +1,8 @@
+# THM{r0b0ts_txt_v3rr4adt_4ll3s}
 User-agent: *
 Disallow: /reallogin.php
 Disallow: /adminpanel.html
+Disallow: /admin.html
+Disallow: /database.html
+Disallow: /login.html
 Sitemap: https://www.example.com/sitemap.xml

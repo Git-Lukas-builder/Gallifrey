@@ -31,6 +31,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_SESSION["gebruiker"] = $gebruiker["gebruikersnaam"];
         $_SESSION["rol"] = $gebruiker["rol"];
         $_SESSION["token"] = bin2hex(random_bytes(32));
+        // CTF: onthoudt of er met het ECHTE wachtwoord is ingelogd (dus niet
+        // via een SQL injection bypass). Sommige flags verschijnen alleen dan.
+        $_SESSION["echt_wachtwoord"] = isset($gebruiker["wachtwoord"]) && $gebruiker["wachtwoord"] === $wachtwoord;
         header("Location: testpagina.php");
         exit;
     }

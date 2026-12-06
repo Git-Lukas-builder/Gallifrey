@@ -18,11 +18,11 @@ function e($tekst) {
 
 // ---------- Wijzigingen opslaan (alleen admins) ----------
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    // Controle op de server: een medewerker kan dit niet omzeilen via F12
-    if (!$isAdmin) {
-        http_response_code(403);
-        exit("Geen toegang: alleen admins mogen bewerken.");
-    }
+    // LET OP (CTF): er wordt hier NIET gecontroleerd of je admin bent.
+    // De admin-knoppen worden voor medewerkers alleen verborgen met het
+    // "hidden" attribuut in de HTML. Haal dat weg via F12 (Inspect Element)
+    // en een medewerker kan gebruikers toevoegen, bewerken en verwijderen,
+    // en zichzelf zelfs admin maken.
 
     // Controleert of het formulier echt van deze site komt
     if (!hash_equals($_SESSION["token"], $_POST["token"] ?? "")) {
@@ -36,15 +36,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $wachtwoord = $_POST["wachtwoord"] ?? "";
     $rol = in_array($_POST["rol"] ?? "", $rollen) ? $_POST["rol"] : "medewerker";
 
+    // Wachtwoorden worden (met opzet, CTF) als gewone tekst opgeslagen,
+    // net als in setup.sql, zodat de login-query ze kan vergelijken.
     try {
         if ($actie === "toevoegen" && $naam !== "" && $wachtwoord !== "") {
             $stmt = $pdo->prepare("INSERT INTO gebruikers (gebruikersnaam, wachtwoord, rol) VALUES (?, ?, ?)");
-            $stmt->execute([$naam, password_hash($wachtwoord, PASSWORD_DEFAULT), $rol]);
+            $stmt->execute([$naam, $wachtwoord, $rol]);
         } elseif ($actie === "bewerken" && $naam !== "") {
             if ($wachtwoord !== "") {
                 // Nieuw wachtwoord ingevuld: ook het wachtwoord aanpassen
                 $stmt = $pdo->prepare("UPDATE gebruikers SET gebruikersnaam = ?, wachtwoord = ?, rol = ? WHERE id = ?");
-                $stmt->execute([$naam, password_hash($wachtwoord, PASSWORD_DEFAULT), $rol, $id]);
+                $stmt->execute([$naam, $wachtwoord, $rol, $id]);
             } else {
                 // Wachtwoord leeg gelaten: oude wachtwoord houden
                 $stmt = $pdo->prepare("UPDATE gebruikers SET gebruikersnaam = ?, rol = ? WHERE id = ?");
@@ -60,13 +62,39 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 
+    // CTF: een medewerker heeft net een admin-actie uitgevoerd
+    if (!$isAdmin) {
+        $_SESSION["privesc"] = true;
+    }
+
     header("Location: testpagina.php");
     exit;
 }
 
+// ---------- CTF flags ----------
+$flags = [];
+$echtWachtwoord = !empty($_SESSION["echt_wachtwoord"]);
+// Ingelogd zonder het echte wachtwoord = via een SQL injection bypass
+// (bijv. admin'--  of  ' OR '1'='1 ). Dan verschijnt deze flag.
+if (!$echtWachtwoord) {
+    $flags[] = "THM{sql_1nj3ct10n_l0g1n_byp4ss}";   // login via SQL injection
+}
+if ($_SESSION["gebruiker"] === "astronaut" && $echtWachtwoord) {
+    $flags[] = "THM{st4rw4rs_st0nd_1n_r0cky0u}";   // brute force
+}
+if ($isAdmin && $echtWachtwoord) {
+    $flags[] = "THM{4dm1n_w4chtw00rd_1n_pl41n_t3xt}";   // echte admin login
+}
+if (!empty($_SESSION["privesc"])) {
+    $flags[] = "THM{m3d3w3rk3r_w3rd_b4as}";   // improper permissions
+}
+
 // ---------- Gebruikers ophalen (zonder wachtwoorden) ----------
 $gebruikers = $pdo->query("SELECT id, gebruikersnaam, rol FROM gebruikers ORDER BY id")->fetchAll();
-$bewerkId = $isAdmin ? (int) ($_GET["bewerk"] ?? 0) : 0;
+// Geen admin-check: ?bewerk=1 werkt ook voor medewerkers
+$bewerkId = (int) ($_GET["bewerk"] ?? 0);
+// Admin-onderdelen worden voor medewerkers alleen verborgen, niet weggelaten
+$verborgen = $isAdmin ? "" : "hidden";
 ?>
 <!DOCTYPE html>
 <html>
@@ -95,6 +123,10 @@ $bewerkId = $isAdmin ? (int) ($_GET["bewerk"] ?? 0) : 0;
             <a class="hero-knop" href="uitloggen.php">Uitloggen</a>
         </div>
 
+        <?php foreach ($flags as $flag): ?>
+            <p class="flag">🚩 <?= e($flag) ?></p>
+        <?php endforeach; ?>
+
         <?php if (isset($_GET["fout"])): ?>
             <p class="foutmelding">Die gebruikersnaam bestaat al.</p>
         <?php endif; ?>
@@ -105,7 +137,7 @@ $bewerkId = $isAdmin ? (int) ($_GET["bewerk"] ?? 0) : 0;
                     <th>ID</th>
                     <th>Gebruikersnaam</th>
                     <th>Rol</th>
-                    <?php if ($isAdmin): ?><th>Acties</th><?php endif; ?>
+                    <th <?= $verborgen ?>>Acties</th>
                 </tr>
 
                 <?php foreach ($gebruikers as $rij): ?>
@@ -134,24 +166,23 @@ $bewerkId = $isAdmin ? (int) ($_GET["bewerk"] ?? 0) : 0;
                             <td><?= $rij["id"] ?></td>
                             <td><?= e($rij["gebruikersnaam"]) ?></td>
                             <td><?= e($rij["rol"]) ?></td>
-                            <?php if ($isAdmin): ?>
-                                <td class="acties">
-                                    <a href="testpagina.php?bewerk=<?= $rij["id"] ?>">Bewerken</a>
-                                    <form method="post">
-                                        <input type="hidden" name="token" value="<?= e($_SESSION["token"]) ?>">
-                                        <input type="hidden" name="actie" value="verwijderen">
-                                        <input type="hidden" name="id" value="<?= $rij["id"] ?>">
-                                        <button type="submit" class="verwijder-knop">Verwijderen</button>
-                                    </form>
-                                </td>
-                            <?php endif; ?>
+                            <td class="acties" <?= $verborgen ?>>
+                                <a href="testpagina.php?bewerk=<?= $rij["id"] ?>">Bewerken</a>
+                                <form method="post">
+                                    <input type="hidden" name="token" value="<?= e($_SESSION["token"]) ?>">
+                                    <input type="hidden" name="actie" value="verwijderen">
+                                    <input type="hidden" name="id" value="<?= $rij["id"] ?>">
+                                    <button type="submit" class="verwijder-knop">Verwijderen</button>
+                                </form>
+                            </td>
                         </tr>
                     <?php endif; ?>
                 <?php endforeach; ?>
             </table>
         </div>
 
-        <?php if ($isAdmin): ?>
+        <!-- alleen zichtbaar voor admins -->
+        <div <?= $verborgen ?>>
             <h2>Gebruiker toevoegen</h2>
             <form class="rij-formulier" method="post">
                 <input type="hidden" name="token" value="<?= e($_SESSION["token"]) ?>">
@@ -165,7 +196,7 @@ $bewerkId = $isAdmin ? (int) ($_GET["bewerk"] ?? 0) : 0;
                 </select>
                 <button type="submit">Toevoegen</button>
             </form>
-        <?php endif; ?>
+        </div>
     </div>
 
 </body>
